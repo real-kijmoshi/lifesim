@@ -1,0 +1,18 @@
+[package]
+name = "lifesim-behavior"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Perception, needs evaluation, memory, personality, and goal execution."
+
+[dependencies]
+lifesim-common.workspace = true
+lifesim-math.workspace = true
+lifesim-genetics.workspace = true
+lifesim-brain.workspace = true
+lifesim-biology.workspace = true
+lifesim-world.workspace = true
+bevy_ecs.workspace = true
+glam.workspace = true
+serde.workspace = true

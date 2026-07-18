@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+Cargo.lock.orig
+.DS_Store
+.claude/
+graphify-out/

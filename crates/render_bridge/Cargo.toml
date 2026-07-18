@@ -1,0 +1,18 @@
+[package]
+name = "lifesim-render-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Read-only ECS-to-render snapshot adapter."
+
+[dependencies]
+lifesim-common.workspace = true
+lifesim-biology.workspace = true
+lifesim-world.workspace = true
+lifesim-species.workspace = true
+bevy_ecs.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+lifesim-genetics.workspace = true

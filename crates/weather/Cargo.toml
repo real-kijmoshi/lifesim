@@ -1,0 +1,12 @@
+[package]
+name = "lifesim-weather"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Climate and weather state driving per-chunk environment fields."
+
+[dependencies]
+lifesim-common.workspace = true
+bevy_ecs.workspace = true
+serde.workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "lifesim-ecosystem"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Vegetation, decay, nutrient/water cycles, and food-web resource flow."
+
+[dependencies]
+lifesim-common.workspace = true
+lifesim-world.workspace = true
+lifesim-weather.workspace = true
+lifesim-biology.workspace = true
+bevy_ecs.workspace = true
+glam.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+# Thermoregulation tests build a Phenotype from a Genome.
+lifesim-genetics.workspace = true

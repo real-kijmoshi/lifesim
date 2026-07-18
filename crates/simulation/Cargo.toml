@@ -1,0 +1,40 @@
+[package]
+name = "lifesim-simulation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Headless App assembly, scheduling, and spawn/reproduction pipeline."
+
+[dependencies]
+lifesim-common.workspace = true
+lifesim-math.workspace = true
+lifesim-world.workspace = true
+lifesim-weather.workspace = true
+lifesim-ecosystem.workspace = true
+lifesim-biology.workspace = true
+lifesim-genetics.workspace = true
+lifesim-brain.workspace = true
+lifesim-species.workspace = true
+lifesim-physics.workspace = true
+lifesim-behavior.workspace = true
+lifesim-save.workspace = true
+bevy_app.workspace = true
+bevy_ecs.workspace = true
+glam.workspace = true
+serde.workspace = true
+bincode.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+# Phase 6 trait-drift test drives the sim and observes it with the debug tools.
+lifesim-debug.workspace = true
+criterion.workspace = true
+
+[[bin]]
+name = "headless"
+path = "src/bin/headless.rs"
+
+[[bench]]
+name = "throughput"
+harness = false

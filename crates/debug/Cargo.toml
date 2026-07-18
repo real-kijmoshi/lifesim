@@ -1,0 +1,15 @@
+[package]
+name = "lifesim-debug"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Inspection and statistics tooling."
+
+[dependencies]
+lifesim-common.workspace = true
+lifesim-math.workspace = true
+lifesim-genetics.workspace = true
+lifesim-biology.workspace = true
+lifesim-species.workspace = true
+bevy_ecs.workspace = true

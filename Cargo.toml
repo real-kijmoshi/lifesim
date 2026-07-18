@@ -1,0 +1,78 @@
+# LifeSim — artificial life simulation engine (Rust / Bevy ECS).
+#
+# Virtual workspace manifest. Dependency versions are pinned here in
+# `[workspace.dependencies]` so every member crate stays in lockstep and there
+# is no version skew across the graph. See the plan in
+# `.claude/plans/` for the crate layering / no-cycles rules.
+[workspace]
+resolver = "2"
+members = [
+    "crates/math",
+    "crates/common",
+    "crates/genetics",
+    "crates/brain",
+    "crates/terrain",
+    "crates/biology",
+    "crates/weather",
+    "crates/world",
+    "crates/species",
+    "crates/ecosystem",
+    "crates/physics",
+    "crates/save",
+    "crates/behavior",
+    "crates/simulation",
+    "crates/render_bridge",
+    "crates/debug",
+    "apps/viewer",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.79"
+
+[workspace.dependencies]
+# --- third-party ---
+glam = { version = "0.27", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+bincode = "1.3"
+rand = "0.8"
+rand_pcg = { version = "0.3", features = ["serde1"] }
+rayon = "1.10"
+criterion = "0.5"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+# Headless simulation core depends only on these lean Bevy subcrates — no
+# renderer, winit, or wgpu. The full `bevy` crate (with DefaultPlugins) is
+# introduced only in apps/viewer at Phase 7.
+bevy_app = { version = "0.19", default-features = false }
+bevy_ecs = { version = "0.19", default-features = false }
+
+# --- internal crates (path deps; referenced via `<crate>.workspace = true`) ---
+lifesim-math = { path = "crates/math" }
+lifesim-common = { path = "crates/common" }
+lifesim-genetics = { path = "crates/genetics" }
+lifesim-brain = { path = "crates/brain" }
+lifesim-terrain = { path = "crates/terrain" }
+lifesim-biology = { path = "crates/biology" }
+lifesim-weather = { path = "crates/weather" }
+lifesim-world = { path = "crates/world" }
+lifesim-species = { path = "crates/species" }
+lifesim-ecosystem = { path = "crates/ecosystem" }
+lifesim-physics = { path = "crates/physics" }
+lifesim-save = { path = "crates/save" }
+lifesim-behavior = { path = "crates/behavior" }
+lifesim-simulation = { path = "crates/simulation" }
+lifesim-render-bridge = { path = "crates/render_bridge" }
+lifesim-debug = { path = "crates/debug" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+# Faster iteration on debug builds of heavy dependencies later (bevy, etc.).
+[profile.dev.package."*"]
+opt-level = 2

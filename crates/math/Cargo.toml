@@ -1,0 +1,16 @@
+[package]
+name = "lifesim-math"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Deterministic math, RNG streams, and reduction helpers for LifeSim."
+
+[dependencies]
+glam.workspace = true
+rand.workspace = true
+rand_pcg.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+bincode.workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "lifesim-viewer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Bevy viewer for LifeSim (optional; simulation runs headless without it)."
+
+[dependencies]
+# The full Bevy engine (renderer, windowing, UI) lives ONLY in this binary — the
+# `no_renderer_deps` gate keeps it out of the simulation crates. glam here may be
+# a newer version than the workspace's, so the viewer never passes glam types
+# across the render_bridge boundary; it reads snapshot fields as plain f32.
+bevy = "0.19"
+lifesim-simulation.workspace = true
+lifesim-render-bridge.workspace = true
+lifesim-world.workspace = true
+lifesim-common.workspace = true
+# The workspace glam (0.27) — distinct from Bevy's — only to build the sim-space
+# point handed to render_bridge's hit-test.
+glam.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "lifesim-terrain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Heightmap and biome generation (pure data)."
+
+[dependencies]
+lifesim-math.workspace = true
+serde.workspace = true

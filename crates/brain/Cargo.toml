@@ -1,0 +1,20 @@
+[package]
+name = "lifesim-brain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Tiny evolvable neural networks (NEAT-style) and allocation-free evaluation."
+
+[dependencies]
+lifesim-math.workspace = true
+lifesim-genetics.workspace = true
+bevy_ecs.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "brain"
+harness = false
